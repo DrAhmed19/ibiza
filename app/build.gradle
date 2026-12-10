@@ -2,11 +2,32 @@ plugins { id 'com.android.application' }
 android {
   namespace 'com.drahmed.ibiza'
   compileSdk 34
-  defaultConfig { applicationId 'com.drahmed.ibiza'; minSdk 21; targetSdk 34
-    versionCode (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger(); versionName "1.0." + (System.getenv('GITHUB_RUN_NUMBER') ?: '0') }
-  signingConfigs { rel { storeFile file('ibiza.jks'); storePassword 'ibiza123'; keyAlias 'ibiza'; keyPassword 'ibiza123' } }
-  buildTypes { release { minifyEnabled false; signingConfig signingConfigs.rel } debug { signingConfig signingConfigs.rel } }
+  def rn = System.getenv('GITHUB_RUN_NUMBER') ?: '1'
+  defaultConfig {
+    applicationId 'com.drahmed.ibiza'
+    minSdk 21
+    targetSdk 34
+    versionCode rn.toInteger()
+    versionName "1.0." + rn
+  }
+  signingConfigs {
+    rel {
+      storeFile file('ibiza.jks')
+      storePassword 'ibiza123'
+      keyAlias 'ibiza'
+      keyPassword 'ibiza123'
+    }
+  }
+  buildTypes {
+    release {
+      minifyEnabled false
+      signingConfig signingConfigs.rel
+    }
+  }
   compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
-  lint { abortOnError false; checkReleaseBuilds false }
+  lint {
+    abortOnError false
+    checkReleaseBuilds false
+  }
 }
 dependencies { implementation files('libs/game.jar') }
