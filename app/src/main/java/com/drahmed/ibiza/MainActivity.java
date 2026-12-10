@@ -1,6 +1,6 @@
 package com.drahmed.ibiza;
-import android.app.Activity; import android.os.Bundle; import android.view.*; import android.os.Build;
-import javax.microedition.lcdui.*;
+import android.app.Activity; import android.os.Bundle; import android.view.View; import android.view.WindowManager; import android.os.Build;
+import javax.microedition.lcdui.Canvas; import javax.microedition.lcdui.Display; import javax.microedition.lcdui.Displayable;
 public class MainActivity extends Activity {
  static Object midlet; GameView view;
  @Override protected void onCreate(Bundle b){ super.onCreate(b);
