@@ -30,4 +30,4 @@ android {
     checkReleaseBuilds false
   }
 }
-dependencies { implementation files('libs/game.jar') }
+
