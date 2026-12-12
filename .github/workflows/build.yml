@@ -15,4 +15,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: Ibiza-Beach-Party, path: Ibiza-Beach-Party.apk }
       - uses: softprops/action-gh-release@v2
-        with: { tag_name: 'v1.0.${{ github.run_number }}', name: 'Ibiza Beach Party v1.0.${{ github.run_number }}', files: Ibiza-Beach-Party.apk, make_latest: true }
+        with: { tag_name: 'v1.0.${{ github.run_number }}', name: 'Ibiza Beach Party v1.0.${{ github.run_number }}', files: Ibiza-Beach-Party.apk, body_path: CHANGELOG.txt, make_latest: true }
