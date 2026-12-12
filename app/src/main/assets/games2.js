@@ -35,7 +35,7 @@ GAMES.push(
   ellipse(c,W/2+off,y-150,16,22,'#ff2f5a',OUT,4);
   const lean=-.4;person(c,W*.2+off,y,1.1,Object.assign({},CHARS.hero,{la:-1.6,ra:-1.3,ll:.35,rl:-.1,happy:g.pos<0}));person(c,W*.32+off,y,1.05,Object.assign({},CHARS.angelina,{la:-1.6,ra:-1.3,ll:.35,rl:-.1}));
   person(c,W*.8+off,y,1.1,Object.assign({},CHARS.dick,{flip:true,la:-1.6,ra:-1.3,ll:.35,rl:-.1}));person(c,W*.68+off,y,1.05,Object.assign({},CHARS.lucy,{flip:true,la:-1.6,ra:-1.3}));
-  txt(c,'YOU',W*.2+off,y-300,34,'#ffd54f');txt(c,'HIM',W*.8+off,y-300,34,'#ff4f4f');},
+  txt(c,'أنت',W*.2+off,y-300,34,'#ffd54f');txt(c,'هو',W*.8+off,y-300,34,'#ff4f4f');},
  down(g){if(g.done)return;g.pull=Math.min(g.pull+.5,2.4);SFX.tap();}},
 {id:'shark',name:'SHARK',verb:'SWIM!',hint:'TAP FAST TO SWIM TO THE BEACH',loc:1,dur:5.5,
  init(g){g.x=W*.55;g.v=0;g.sx=W+120;g.shore=W*.16;},
@@ -48,7 +48,7 @@ GAMES.push(
   c.strokeStyle=SKIN[0];c.lineWidth=14;c.lineCap='round';const a=g.t*14;c.beginPath();c.moveTo(-30,-10);c.lineTo(-30-Math.cos(a)*60,-10-Math.abs(Math.sin(a))*60);c.stroke();c.restore();
   // shark fin + body shadow
   c.save();c.translate(g.sx,H*.6+Math.sin(g.t*5)*4);ellipse(c,40,40,120,26,'rgba(30,60,90,.45)');c.fillStyle=lg(c,0,-90,0,0,['#7f93a8','#4f6378']);c.beginPath();c.moveTo(-10,10);c.quadraticCurveTo(20,-90,60,-96);c.quadraticCurveTo(40,-50,70,10);c.closePath();c.fill();c.strokeStyle=OUT;c.lineWidth=5;c.stroke();c.restore();
-  const d=clamp((g.sx-g.x)/W,0,1);c.fillStyle='rgba(0,0,0,.3)';rr(c,W/2-200,40,400,20,10);c.fill();c.fillStyle=d<.2?'#ff4f4f':'#7dffb2';rr(c,W/2-200,40,400*d,20,10);c.fill();txt(c,'DANGER',W/2,80,22,'#fff');},
+  const d=clamp((g.sx-g.x)/W,0,1);c.fillStyle='rgba(0,0,0,.3)';rr(c,W/2-200,40,400,20,10);c.fill();c.fillStyle=d<.2?'#ff4f4f':'#7dffb2';rr(c,W/2-200,40,400*d,20,10);c.fill();txt(c,'خطر',W/2,80,22,'#fff');},
  down(g){if(g.done)return;g.v+=170;SFX.tap();}},
 {id:'ball',name:'BEACH BALL',verb:'MOVE!',hint:'TAP THE BALL TO KEEP IT UP',loc:1,dur:5,winOnTimeout:true,
  init(g){g.x=W/2;g.y=H*.3;g.vx=(Math.random()-.5)*200;g.vy=0;g.r=0;g.wind=(Math.random()-.5)*120;},
@@ -95,12 +95,13 @@ GAMES.push(
  init(g){g.me=0;g.him=0;g.last=null;g.slip=0;},
  update(g,dt){if(g.done)return;g.him+=dt*.135*g.sp;if(g.slip>0)g.slip-=dt;if(g.me>=1)end(g,true);else if(g.him>=1)end(g,false);},
  draw(g,c){sky(c,W,H,'#ff9d6c','#ffe3a8');sun(c,W*.85,100,50);
-  const top=330,bot=H-10;const wall=(x0,x1)=>{c.fillStyle=lg(c,x0,0,x1,0,['#7a4b33','#a86a44','#8a5537']);c.fillRect(x0,0,x1-x0,H);c.fillStyle='rgba(60,30,15,.35)';for(let i=0;i<12;i++){c.beginPath();c.ellipse(x0+((i*97)%(x1-x0)),((i*173+g.t*0)%H),18,10,0,0,TAU);c.fill();}};
-  wall(W*.18,W*.48);wall(W*.52,W*.82);c.fillStyle='#4caf50';c.fillRect(W*.18,0,W*.64,top-20);txt(c,'TOP',W/2,40,40,'#ffd54f');
+  const top=330,bot=H-10;const wall=(x0,x1)=>{const xm=(x0+x1)/2;c.strokeStyle='#f2e1b8';c.lineWidth=6;c.beginPath();c.moveTo(xm,0);c.lineTo(xm,H);c.stroke();c.strokeStyle='rgba(120,80,40,.6)';c.lineWidth=2;for(let y=(g.t*0)%30;y<H;y+=30){c.beginPath();c.moveTo(xm-3,y);c.lineTo(xm+3,y+12);c.stroke();}
+   for(let i=0;i<10;i++){const hy=top+((i*137)%(bot-top)),hx=xm+((i%2)?40:-40);ellipse(c,hx,hy,14,10,['#ff5a5a','#ffd54f','#2ff5ff','#7dffb2'][i%4],OUT,3);}};
+  c.fillStyle='rgba(20,10,30,.25)';c.fillRect(0,0,W,H);wall(W*.18,W*.48);wall(W*.52,W*.82);c.fillStyle='rgba(255,255,255,.85)';rr(c,W*.2,top-40,W*.6,14,7);c.fill();txt(c,'القمة',W/2,40,40,'#ffd54f');
   const yMe=bot-(bot-top)*g.me,yHim=bot-(bot-top)*g.him,cl=Math.sin(g.t*10);
   person(c,W*.33,yMe,.85,Object.assign({},CHARS.hero,{la:-2.8+(g.last==='L'?.4:0),ra:2.8-(g.last==='R'?.4:0),ll:.3,rl:-.3,sad:g.slip>0}));
-  person(c,W*.67,yHim,.85,Object.assign({},CHARS.dick,{la:-2.8+cl*.3,ra:2.8-cl*.3}));txt(c,'YOU',W*.33,yMe-210,30,'#ffd54f');txt(c,'DICK',W*.67,yHim-210,30,'#ff4f4f');
-  c.save();c.globalAlpha=.35;txt(c,'◀ L',W*.08,H/2,56,'#fff');txt(c,'R ▶',W*.92,H/2,56,'#fff');c.restore();},
+  person(c,W*.67,yHim,.85,Object.assign({},CHARS.dick,{la:-2.8+cl*.3,ra:2.8-cl*.3}));txt(c,'أنت',W*.33,yMe-210,30,'#ffd54f');txt(c,'ديك',W*.67,yHim-210,30,'#ff4f4f');
+  c.save();c.globalAlpha=.35;txt(c,'◀ يسار',W*.08,H/2,56,'#fff');txt(c,'يمين ▶',W*.92,H/2,56,'#fff');c.restore();},
  down(g,p){if(g.done||g.slip>0)return;const s=p.x<W/2?'L':'R';if(s===g.last){g.slip=.35;g.me=Math.max(0,g.me-.03);SFX.bad();return;}g.last=s;g.me+=.05;SFX.tap();}},
 // ---------------- CLUB (3) ----------------
 {id:'fireworks',name:'FIREWORKS',verb:'EXPLODE!',hint:'TAP THE ROCKETS AT THE TOP',loc:3,dur:6,
@@ -165,7 +166,7 @@ GAMES.push(
  update(g,dt){if(g.done)return;g.spawn-=dt;if(g.spawn<=0){g.spawn=.5/g.sp;const free=g.holes.filter(h=>h.up===0);if(free.length){const h=free[Math.floor(Math.random()*free.length)];h.up=1;h.t=1.1/g.sp;}}
   for(const h of g.holes){if(h.up===1){h.t-=dt;if(h.t<=0)h.up=0;}if(h.up===2){h.t-=dt;if(h.t<=0)h.up=0;}}if(g.got>=g.need)end(g,true);},
  draw(g,c){clubBG(c,g.t);for(const h of g.holes){ellipse(c,h.x,h.y,90,26,'#0b0414',OUT,4);c.save();c.beginPath();c.rect(h.x-100,h.y-220,200,220);c.clip();
-   if(h.up===1){const k=Math.min(1,(1.1/g.sp-h.t)*8);const y=h.y-140*k+20;c.fillStyle=lg(c,h.x-36,0,h.x+36,0,['#b0b8c8','#f2f5fa','#9aa4b8']);rr(c,h.x-36,y,72,120,12);c.fill();c.strokeStyle=OUT;c.lineWidth=4;c.stroke();c.fillStyle='#ff2f5a';c.fillRect(h.x-36,y+30,72,50);txt(c,'POP',h.x,y+56,24,'#fff',null,false);}
+   if(h.up===1){const k=Math.min(1,(1.1/g.sp-h.t)*8);const y=h.y-140*k+20;c.fillStyle=lg(c,h.x-36,0,h.x+36,0,['#b0b8c8','#f2f5fa','#9aa4b8']);rr(c,h.x-36,y,72,120,12);c.fill();c.strokeStyle=OUT;c.lineWidth=4;c.stroke();c.fillStyle='#ff2f5a';c.fillRect(h.x-36,y+30,72,50);txt(c,'عصير',h.x,y+56,24,'#fff',null,false);}
    if(h.up===2){c.fillStyle='#9aa4b8';c.beginPath();c.moveTo(h.x-40,h.y);c.lineTo(h.x-30,h.y-30);c.lineTo(h.x,h.y-20);c.lineTo(h.x+30,h.y-34);c.lineTo(h.x+40,h.y);c.fill();c.strokeStyle=OUT;c.stroke();}c.restore();}
   txt(c,g.got+' / '+g.need,W-110,112,40,'#fff');},
  down(g,p){if(g.done)return;for(const h of g.holes)if(h.up===1&&Math.abs(p.x-h.x)<90&&p.y<h.y+30&&p.y>h.y-200){h.up=2;h.t=.4;g.got++;SFX.boom();shake=.15;burst(h.x,h.y-80,14,['#ff2f5a','#fff','#9aa4b8']);return;}}},
